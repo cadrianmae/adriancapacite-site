@@ -1,0 +1,16 @@
+[profileMode]
+    enabled = true
+    title = "<Title>"
+    subtitle = "Compute Science Student | Photographer | Developer"
+    imageUrl = "/images/AC-Logo.png"
+    imageTitle = "Adrian Capacite"
+    imageWidth = 120
+    imageHeight = 120
+
+[[profileMode.buttons]]
+    name = "Archive"
+    url = "/archive"
+
+[[socialIcons]]
+name = "Twitter"
+url = "https://twitter.com/AdrianCapacite"

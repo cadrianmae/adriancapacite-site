@@ -1,0 +1,14 @@
+baseURL = "https://www.adriancapacite.com"
+copyright = "Adrian Capacite"
+enableEmoji = true
+enableRobotsTXT = true
+paginate = 10
+summaryLength = 70
+theme = "PaperMod"
+title = "Adrian Capacite"
+
+
+[sitemap]
+    changefreq = "monthly"
+    priority = 0.5
+    filename = "sitemap.xml"
