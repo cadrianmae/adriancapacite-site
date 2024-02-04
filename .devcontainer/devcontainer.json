@@ -17,6 +17,14 @@
 		"ghcr.io/devcontainers-contrib/features/gh-cli:1": {
 			"version": "latest"
 		}
+	},
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"budparr.language-hugo-vscode",
+				"rusnasonov.vscode-hugo"
+			]
+		}
 	}
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
