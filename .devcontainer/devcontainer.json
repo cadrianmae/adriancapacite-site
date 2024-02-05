@@ -23,7 +23,9 @@
 			"extensions": [
 				"budparr.language-hugo-vscode",
 				"rusnasonov.vscode-hugo",
-				"tamasfe.even-better-toml"
+				"tamasfe.even-better-toml",
+				"DotJoshJohnson.xml",
+				"esbenp.prettier-vscode"
 			]
 		}
 	}
