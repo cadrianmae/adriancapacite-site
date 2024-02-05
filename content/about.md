@@ -1,7 +1,7 @@
 +++
 title = 'About Me'
 date = 2024-02-04T22:18:32Z
-draft = true
+draft = false
 +++
 
 Hello! My name is Adrian Capacite. I'm currently pursuing a Bachelor of Science in Computer Science, a field that I am
