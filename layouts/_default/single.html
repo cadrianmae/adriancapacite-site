@@ -1,0 +1,38 @@
+{{ define "main" }}
+
+<header>
+    <h1>{{ .Title }}</h1>
+    {{- if .Description }}
+    <div class="post-description">
+        {{ .Description | markdownify }}
+    </div>
+    {{- end }}
+
+    {{- if .Params.author }}
+    <div class="post-author">
+        {{ .Params.author }}
+    </div>
+    {{- end }}
+
+    {{- if .Params.date }}
+    <div class="post-date">
+        {{ .Params.date }}
+    </div>
+
+    {{- end }}
+    {{- if .Params.tags }}
+    <div class="post-tags">
+        {{ range .Params.tags }}
+        <a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}">{{ . }}</a>
+        {{ end }}
+    </div>
+    {{- end }}
+</header>
+
+<section>
+    {{ .Content }}
+</section>
+
+
+
+{{ end }}

@@ -1,0 +1,20 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ if .IsHome }}{{ else }}{{ if .Title }}{{ .Title }} | {{ end }}{{ end }}{{ site.Title }}</title>
+
+{{/* TODO: Add meta tags */}}
+
+{{/* Styles */}}
+{{ $styles := resources.Get "css/style.css" }}
+{{ $normalize := resources.Get "css/normalize.css" }}
+{{ $stylesheet := slice $normalize $styles | resources.Concat "css/stylesheet.css" }}
+<link rel="stylesheet" href="{{ $stylesheet.RelPermalink }}">
+
+{{/* Scripts */}}
+{{ $scripts := resources.Get "js/main.js" }}
+<script src="{{ $scripts.RelPermalink }}"></script>
+
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">

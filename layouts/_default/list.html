@@ -1,0 +1,26 @@
+{{ define "main" }}
+
+<header>
+    <h1>{{ .Title }}</h1>
+    {{- if .Description }}
+    <div class="post-description">
+        {{ .Description | markdownify }}
+    </div>
+    {{- end }}
+</header>
+
+<section id="posts">
+    {{ range .Paginator.Pages }}
+    <article>
+        <h1><a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
+        <div class="post-meta">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+        </div>
+        <div class="post-content">
+            {{ .Summary | markdownify }}
+        </div>
+    </article>
+    {{ end }}
+</section>
+
+{{ end }}
