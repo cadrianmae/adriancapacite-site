@@ -4,7 +4,6 @@ enableEmoji = true
 enableRobotsTXT = true
 paginate = 10
 summaryLength = 70
-theme = "PaperMod"
 title = "Adrian Capacite"
 
 
