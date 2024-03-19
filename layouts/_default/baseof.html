@@ -5,10 +5,10 @@
     {{ partial "head.html" . }}
 </head>
 
-<body class="my-10">
+<body class="">
     {{ partialCached "header.html" . }}
 
-    <main class="container px-4 lg:mx-auto">
+    <main class="container px-4 mx-auto">
         {{ block "main" . }}{{ end }}
     </main>
 
