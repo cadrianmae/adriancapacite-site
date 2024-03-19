@@ -3,12 +3,16 @@
 <title>{{ if .IsHome }}{{ else }}{{ if .Title }}{{ .Title }} | {{ end }}{{ end }}{{ site.Title }}</title>
 
 {{/* TODO: Add meta tags */}}
+<meta name="description" content="{{ .Description }}" />
 
 {{/* Styles */}}
-{{ $styles := resources.Get "css/style.css" }}
-{{ $normalize := resources.Get "css/normalize.css" }}
-{{ $stylesheet := slice $normalize $styles | resources.Concat "css/stylesheet.css" }}
-<link rel="stylesheet" href="{{ $stylesheet.RelPermalink }}">
+{{ $options := dict "inlineImports" true }}
+{{ $styles := resources.Get "css/styles.css" }}
+{{ $styles = $styles | resources.PostCSS $options }}
+{{ if hugo.IsProduction }}
+    {{ $styles = $styles | minify | fingerprint | resources.PostProcess }}
+{{ end }}
+<link href="{{ $styles.RelPermalink }}" rel="stylesheet" />
 
 {{/* Scripts */}}
 {{ $scripts := resources.Get "js/main.js" }}
@@ -18,3 +22,5 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="manifest" href="/site.webmanifest">
+
+{{/* styles */}}

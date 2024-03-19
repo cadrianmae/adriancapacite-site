@@ -1,15 +1,18 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.Language}}" dir="{{ .Site.Language.LanguageDirection | default "auto" }}">
+<html lang="{{ .Site.Language}}" dir="{{ .Site.Language.LanguageDirection | default " auto" }}">
+
 <head>
     {{ partial "head.html" . }}
 </head>
-<body>
+
+<body class="my-10">
     {{ partialCached "header.html" . }}
 
-    <main>
+    <main class="container px-4 lg:mx-auto">
         {{ block "main" . }}{{ end }}
     </main>
 
     {{ partialCached "footer.html" . }}
 </body>
+
 </html>
