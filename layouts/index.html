@@ -1,18 +1,18 @@
 {{ define "main" }}
-    <header class="flex justify-center">
-        <h1>Adrian Capacite</h1>
-    </header>
-    <section id="posts">
+<header class="flex justify-center">
+    <h1>Adrian Capacite</h1>
+</header>
+<section id="posts" class="flex gap-4">
     {{ range .Paginator.Pages }}
-    <article class="flex flex-col p-4 gap-4">
+    <article class="flex flex-col w-1/3 p-4 flex-0 h-96 gap-4 card shadow-xl card-bordered">
         <h1 class="mt-0 mb-0"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
         <p class="post-meta">
-            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+            <time datetime="{{ .Date.Format " 2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
         </p>
         <p class="post-content">
             {{ .Summary | markdownify }}
         </p>
     </article>
     {{ end }}
-    </section>
+</section>
 {{ end }}

@@ -1,7 +1,89 @@
-<header class="container px-4 m-auto flex items-center justify-between">
-    <h1>
-        Adrian Capacite
-    </h1>
-    
-    {{ partial "nav" . }}
-</header>
+<div class="drawer z-50">
+  <input id="nav-sidebar" type="checkbox" class="drawer-toggle" />
+
+  <nav class="drawer-content flex flex-col backdrop-blur">
+    <!-- Navbar -->
+    <div class="container navbar m-auto w-full">
+      <div class="flex-none lg:hidden">
+        <label
+          for="nav-sidebar"
+          aria-label="open sidebar"
+          class="btn btn-square btn-ghost"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            class="inline-block h-6 w-6 stroke-current"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            ></path>
+          </svg>
+        </label>
+      </div>
+
+      <a href="/" class="btn btn-ghost mx-2 flex-none p-2 text-xl">
+        <img class="h-full" src="Adrian.svg" alt="Logo Adrian" />
+        <img class="h-full" src="Capacite.svg" alt="Logo Capacite" />
+        <span class="sr-only">Adrian Capacite</span>
+      </a>
+
+      <div class="ml-auto hidden flex-none lg:block">
+        <ul class="menu menu-horizontal">
+          {{ range .Site.Menus.main }}
+          <li><a href="{{ .URL }}" class="btn btn-ghost">{{ .Name }}</a></li>
+          {{ end }}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="drawer-side">
+    <label
+      for="nav-sidebar"
+      aria-label="close sidebar"
+      class="drawer-overlay"
+    ></label>
+
+    <div class="flex min-h-full w-full max-w-80 flex-col bg-base-200">
+      <div class="flex justify-end p-2">
+        <a href="/" class="btn btn-ghost mx-2 flex-1 p-2 text-xl">
+          <img class="h-full" src="Adrian.svg" alt="Logo Adrian" />
+          <img class="h-full" src="Capacite.svg" alt="Logo Capacite" />
+          <span class="sr-only">Adrian Capacite</span>
+        </a>
+        <label
+          for="nav-sidebar"
+          aria-label="close sidebar"
+          class="btn btn-square btn-ghost"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            class="inline-block h-6 w-6 stroke-current"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M14 18L8 12L14 6"
+            ></path>
+          </svg>
+        </label>
+      </div>
+
+      <nav class="min-h-full w-full bg-base-200">
+        <ul class="menu gap-1">
+          {{ range .Site.Menus.main }}
+          <li><a href="{{ .URL }}" class="btn btn-ghost">{{ .Name }}</a></li>
+          {{ end }}
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
