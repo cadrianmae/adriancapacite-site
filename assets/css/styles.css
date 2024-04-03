@@ -2,5 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
+* {
+  box-sizing: border-box;
+}
+/* banana */
 @import "normalize.css";
 @import "components/all.css";
